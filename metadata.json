@@ -1,0 +1,6 @@
+{
+  "name": "Cookly — Culinary Discovery & AI Kitchen Assistant",
+  "description": "Discover global recipes, follow step-by-step AI cooking guides, and chat with Cookly AI powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

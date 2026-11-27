@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — Cookly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bffde55e7df0ddfe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E06D53',
+        'accent-soft': '#FFEDE9',
+        'success': '#274E3D',
+        'success-soft': '#CFE8D9',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CFE8D9',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#A13E28',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#621001',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '150ms',
+        'card-enter': '280ms',
+        'sheet-exit': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'card-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-xl py-2xl gap-2xl">
+    <!-- Top Back Navigation -->
+    <header class="flex items-center justify-between">
+      <a href="../auth-landing/AuthLanding.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to welcome" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/60 shadow-sm hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[20px] text-light-primary">skillet</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Cookly</span>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Login Form -->
+    <main class="flex-1 flex flex-col gap-2xl pt-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">
+          Welcome back
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Sign in to access your saved recipes and Cookly AI kitchen assistant.
+        </p>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-lg" novalidate>
+        <!-- Email Field -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-lg pointer-events-none">mail</span>
+            <input id="login-email" type="email" value="maya.lin@cookly.app" placeholder="you@cookly.app" inputmode="email" required class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant pl-11 pr-lg py-md text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <span id="login-email-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">
+            Please enter a valid email address.
+          </span>
+        </label>
+
+        <!-- Password Field with Toggle -->
+        <div class="flex flex-col gap-xs">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-outline absolute left-lg pointer-events-none">lock</span>
+              <input id="login-password" type="password" value="••••••••••••" placeholder="Enter your password" autocomplete="current-password" required class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant pl-11 pr-12 py-md text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" id="toggle-login-pw" aria-label="Toggle password visibility" class="absolute right-md inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span id="toggle-login-icon" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+          <div class="flex items-center justify-between pt-xs">
+            <span id="login-pw-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">
+              Password must be at least 8 characters.
+            </span>
+            <button type="button" id="forgot-pw-btn" class="ml-auto font-label text-label-md text-light-secondary hover:underline">
+              <span data-design-text-token="label-md">Forgot password?</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Forgot Password Feedback Banner (hidden until tapped) -->
+        <div id="reset-banner" class="hidden rounded-lg bg-success-soft px-lg py-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-success mt-0.5">check_circle</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+            Password reset link sent to your email address.
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-sm">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-2xl py-lg rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.98] transition-all duration-tap-feedback ease-tap-feedback">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Switch to Create Account -->
+    <footer class="text-center pb-sm">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        New to Cookly?
+        <a href="../register/Register.html" class="font-label text-label-lg text-light-primary hover:underline ml-xs">Create Account</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const pwInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-login-pw');
+    const toggleIcon = document.getElementById('toggle-login-icon');
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = pwInput.type === 'password';
+      pwInput.type = isPassword ? 'text' : 'password';
+      toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    document.getElementById('forgot-pw-btn').addEventListener('click', () => {
+      document.getElementById('reset-banner').classList.remove('hidden');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pw = pwInput.value;
+      const emailErr = document.getElementById('login-email-error');
+      const pwErr = document.getElementById('login-pw-error');
+      let valid = true;
+      if (!email.includes('@')) {
+        emailErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        emailErr.classList.add('hidden');
+      }
+      if (pw.length < 6) {
+        pwErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        pwErr.classList.add('hidden');
+      }
+      if (valid) {
+        window.location.href = '../welcome/Welcome.html';
+      }
+    });
+  </script>
+
+
+</body></html>

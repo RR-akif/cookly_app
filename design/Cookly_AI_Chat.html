@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookly AI Chat — Cookly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bffde55e7df0ddfe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E06D53',
+        'accent-soft': '#FFEDE9',
+        'success': '#274E3D',
+        'success-soft': '#CFE8D9',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CFE8D9',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#A13E28',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#621001',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '150ms',
+        'card-enter': '280ms',
+        'sheet-exit': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'card-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between">
+    <!-- Cookly AI Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-xl py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../recipe-details/RecipeDetails.html" aria-label="Back to recipe" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Cookly AI</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">Powered by Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <span class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">
+        Butter Chicken
+      </span>
+    </header>
+
+    <!-- Chat Messages Thread -->
+    <main id="chat-thread" class="flex-1 flex flex-col gap-lg px-xl py-xl overflow-y-auto">
+      <!-- AI Welcome Bubble -->
+      <div class="flex items-end gap-sm max-w-[85%]">
+        <div class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+        </div>
+        <div class="rounded-2xl rounded-bl-sm bg-light-surface-container-lowest p-lg shadow-[0_2px_12px_-2px_rgba(27,28,26,0.06)] flex flex-col gap-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            Hi Maya! I am Cookly AI. We are looking at <strong>Velvety Butter Chicken</strong>—ask me about ingredient swaps, spice levels, or pan alternatives.
+          </p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Just now</span>
+        </div>
+      </div>
+
+      <!-- User Bubble -->
+      <div class="self-end max-w-[82%] rounded-2xl rounded-br-sm bg-light-primary text-light-on-primary p-lg shadow-sm flex flex-col gap-xs">
+        <p data-design-text-token="body-md" class="font-body text-body-md">
+          Can I replace butter with olive oil?
+        </p>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container self-end">10:14 AM</span>
+      </div>
+
+      <!-- AI Contextual Reply -->
+      <div class="flex items-end gap-sm max-w-[85%]">
+        <div class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+        </div>
+        <div class="rounded-2xl rounded-bl-sm bg-light-surface-container-lowest p-lg shadow-[0_2px_12px_-2px_rgba(27,28,26,0.06)] flex flex-col gap-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            Yes! Use <strong>2.5 tbsp extra-virgin olive oil</strong> instead of the 3 tbsp butter. To keep that signature richness, stir in an extra splash of heavy cream or a teaspoon of cashew paste at the end.
+          </p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">10:14 AM</span>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="flex items-center gap-sm max-w-[70%]">
+        <div class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+        </div>
+        <div class="rounded-full bg-light-surface-container-low px-lg py-sm flex items-center gap-xs">
+          <span class="w-2 h-2 rounded-full bg-light-primary/60"></span>
+          <span class="w-2 h-2 rounded-full bg-light-primary/40"></span>
+          <span class="w-2 h-2 rounded-full bg-light-primary/25"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant ml-xs">Cookly AI is thinking...</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Suggested Questions + Input Composer -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-xl pt-md pb-lg flex flex-col gap-md">
+      <!-- Suggested Questions Strip -->
+      <div class="flex gap-sm overflow-x-auto pb-xs -mx-xl px-xl">
+        <button type="button" class="suggestion-chip shrink-0 px-md py-xs rounded-full bg-accent-soft text-light-secondary font-label text-label-md hover:opacity-90">
+          Can I replace butter with olive oil?
+        </button>
+        <button type="button" class="suggestion-chip shrink-0 px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">
+          What if I don&#39;t have an oven?
+        </button>
+        <button type="button" class="suggestion-chip shrink-0 px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">
+          How can I make this recipe spicier?
+        </button>
+        <button type="button" class="suggestion-chip shrink-0 px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">
+          Can you suggest a vegetarian alternative?
+        </button>
+      </div>
+
+      <!-- Input Row -->
+      <form id="chat-form" class="flex items-center gap-sm">
+        <input id="chat-input" type="text" placeholder="Ask Cookly AI about this recipe..." class="flex-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-lg py-md text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <button type="submit" aria-label="Send message" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shadow-sm hover:opacity-95 active:scale-95 transition-all duration-tap-feedback shrink-0">
+          <span class="material-symbols-outlined text-[20px]">send</span>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script>
+    const chatThread = document.getElementById('chat-thread');
+    const chatInput = document.getElementById('chat-input');
+    const typingIndicator = document.getElementById('typing-indicator');
+
+    function appendUserMessage(text) {
+      const bubble = document.createElement('div');
+      bubble.className = 'self-end max-w-[82%] rounded-2xl rounded-br-sm bg-light-primary text-light-on-primary p-lg shadow-sm flex flex-col gap-xs';
+      bubble.innerHTML = `<p data-design-text-token="body-md" class="font-body text-body-md"></p>`;
+      bubble.querySelector('p').textContent = text;
+      chatThread.insertBefore(bubble, typingIndicator);
+      chatThread.scrollTop = chatThread.scrollHeight;
+    }
+
+    document.querySelectorAll('.suggestion-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        appendUserMessage(chip.textContent.trim());
+      });
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendUserMessage(text);
+      chatInput.value = '';
+    });
+  </script>
+
+
+</body></html>

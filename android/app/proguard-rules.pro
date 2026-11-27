@@ -1,0 +1,3 @@
+-keep class com.cookly.app.data.models.** { *; }
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.**

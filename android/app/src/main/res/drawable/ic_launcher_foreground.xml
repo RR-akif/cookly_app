@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cream plate/bowl silhouette -->
+    <path
+        android:fillColor="#FBF9F6"
+        android:pathData="M54,30c-13.25,0 -24,10.75 -24,24s10.75,24 24,24s24,-10.75 24,-24S67.25,30 54,30zM54,71c-9.39,0 -17,-7.61 -17,-17s7.61,-17 17,-17s17,7.61 17,17S63.39,71 54,71z" />
+    <!-- Terracotta culinary leaf / flame accent -->
+    <path
+        android:fillColor="#E07A5F"
+        android:pathData="M54,40c-5.52,4.5 -8,10.2 -8,14.5c0,4.42 3.58,8 8,8s8,-3.58 8,-8C62,50.2 59.52,44.5 54,40z" />
+    <!-- AI Sparkle star -->
+    <path
+        android:fillColor="#FBF9F6"
+        android:pathData="M73,31l1.8,4.2L79,37l-4.2,1.8L73,43l-1.8,-4.2L67,37l4.2,-1.8z" />
+</vector>

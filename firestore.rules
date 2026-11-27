@@ -1,0 +1,184 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'onboardingCompleted', 'aiGuidesCooked', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'avatarUrl', 'onboardingCompleted', 'aiGuidesCooked', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 1000))
+        && data.onboardingCompleted is bool
+        && data.aiGuidesCooked is int && data.aiGuidesCooked >= 0 && data.aiGuidesCooked <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedRecipe(data, uid, recipeId) {
+      return data.keys().hasAll(['recipeId', 'userId', 'title', 'category', 'imageUrl', 'cookTimeMinutes', 'difficulty', 'servings', 'savedAt'])
+        && data.keys().hasOnly(['recipeId', 'userId', 'title', 'description', 'category', 'imageUrl', 'prepTimeMinutes', 'cookTimeMinutes', 'difficulty', 'servings', 'ingredients', 'instructions', 'savedAt'])
+        && data.recipeId is string && data.recipeId == recipeId && isValidId(data.recipeId)
+        && data.userId is string && data.userId == uid && isValidId(data.userId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 64
+        && data.imageUrl is string && data.imageUrl.size() <= 1000
+        && (!('prepTimeMinutes' in data) || (data.prepTimeMinutes is int && data.prepTimeMinutes >= 0 && data.prepTimeMinutes <= 1440))
+        && data.cookTimeMinutes is int && data.cookTimeMinutes >= 0 && data.cookTimeMinutes <= 1440
+        && data.difficulty in ['Easy', 'Medium', 'Chef Level']
+        && data.servings is int && data.servings >= 1 && data.servings <= 50
+        && (!('ingredients' in data) || (data.ingredients is list && data.ingredients.size() <= 50))
+        && (!('instructions' in data) || (data.instructions is list && data.instructions.size() <= 30))
+        && data.savedAt is timestamp;
+    }
+
+    function isValidConversation(data, convId) {
+      return data.keys().hasAll(['conversationId', 'userId', 'recipeId', 'recipeTitle', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['conversationId', 'userId', 'recipeId', 'recipeTitle', 'createdAt', 'updatedAt'])
+        && data.conversationId is string && data.conversationId == convId && isValidId(data.conversationId)
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.recipeId is string && isValidId(data.recipeId)
+        && data.recipeTitle is string && data.recipeTitle.size() >= 1 && data.recipeTitle.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, convId, msgId) {
+      return data.keys().hasAll(['messageId', 'conversationId', 'userId', 'role', 'text', 'createdAt'])
+        && data.keys().hasOnly(['messageId', 'conversationId', 'userId', 'role', 'text', 'createdAt'])
+        && data.messageId is string && data.messageId == msgId && isValidId(data.messageId)
+        && data.conversationId is string && data.conversationId == convId && isValidId(data.conversationId)
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && data.role in ['user', 'assistant']
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 4000
+        && data.createdAt is timestamp;
+    }
+
+    // --- Healthcheck Doc ---
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // --- Public Curated Recipe Catalog ---
+    match /recipes/{recipeId} {
+      allow get: if isValidId(recipeId);
+      allow list: if true;
+      allow write: if false;
+    }
+
+    // --- User Profile (PII isolated strictly to owner) ---
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+      allow create: if isOwner(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'avatarUrl', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['onboardingCompleted', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['aiGuidesCooked', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'avatarUrl', 'onboardingCompleted', 'aiGuidesCooked', 'updatedAt'])
+        );
+      allow delete: if isOwner(uid) && isValidId(uid);
+
+      // --- Saved Recipes Subcollection ---
+      match /savedRecipes/{recipeId} {
+        allow get: if isOwner(uid) && isValidId(uid) && isValidId(recipeId);
+        allow list: if isOwner(uid) && isValidId(uid);
+        allow create: if isOwner(uid)
+          && isValidId(uid)
+          && isValidId(recipeId)
+          && isValidSavedRecipe(incoming(), uid, recipeId)
+          && incoming().savedAt == request.time;
+        allow update: if isOwner(uid)
+          && isValidId(uid)
+          && isValidId(recipeId)
+          && isValidSavedRecipe(incoming(), uid, recipeId)
+          && incoming().recipeId == existing().recipeId
+          && incoming().userId == existing().userId
+          && incoming().diff(existing()).affectedKeys().hasOnly(['instructions', 'ingredients', 'servings', 'savedAt']);
+        allow delete: if isOwner(uid) && isValidId(uid) && isValidId(recipeId);
+      }
+    }
+
+    // --- AI Chat Conversations ---
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(conversationId)
+        && isValidConversation(incoming(), conversationId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(conversationId)
+        && existing().userId == request.auth.uid
+        && isValidConversation(incoming(), conversationId)
+        && incoming().conversationId == existing().conversationId
+        && incoming().userId == existing().userId
+        && incoming().recipeId == existing().recipeId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']);
+      allow delete: if isSignedIn() && isValidId(conversationId) && existing().userId == request.auth.uid;
+
+      // Master Gate: verify parent conversation ownership
+      match /messages/{messageId} {
+        allow get: if isSignedIn()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.userId == request.auth.uid;
+        allow list: if isSignedIn()
+          && isValidId(conversationId)
+          && existing().userId == request.auth.uid;
+        allow create: if isSignedIn()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidChatMessage(incoming(), conversationId, messageId)
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.userId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isSignedIn()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && get(/databases/$(database)/documents/conversations/$(conversationId)).data.userId == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Cookly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bffde55e7df0ddfe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E06D53',
+        'accent-soft': '#FFEDE9',
+        'success': '#274E3D',
+        'success-soft': '#CFE8D9',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CFE8D9',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#A13E28',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#621001',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '150ms',
+        'card-enter': '280ms',
+        'sheet-exit': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'card-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col">
+    <!-- Top Greeting & Avatar Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 px-xl pt-xl pb-md flex flex-col gap-md border-b border-light-outline-variant/30">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Good morning, Maya</span>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">
+            What are we cooking?
+          </h1>
+        </div>
+        <a href="../account-profile/AccountProfile.html" aria-label="Open account profile" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWo9En-Hb_AkGsEBiO1UfnbnO4OGpnppS6cnkhu6wrAJfFCbCkZ_3jvzuxSZUABtXvv56QYauFB-GUyh8KB7YkEVP23APrcEiv-9MKZDkPnnbrFPmVUOSthDDierfc2aP0xamYqO4fn86bEnRntHJjilV6AS60IkDWjED45N4qf7V0hBfAaSC7ijwOSbHbR5e415MNT44qYdoaQuwxKHV4NhKM5UlemTfBN-Bw98Xz1wFsCog" alt="Maya Lin profile" class="w-11 h-11 rounded-full object-cover border-2 border-light-primary-container shadow-sm" data-stitch-original-src="8b3816b112855e1e===../../images/avatar_maya.jpg">
+        </a>
+      </div>
+
+      <!-- Tappable Search Bar -->
+      <a href="../search-results/SearchResults.html" class="flex items-center gap-md w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant/80 px-lg py-md shadow-[0_2px_10px_-2px_rgba(27,28,26,0.05)] hover:border-light-primary transition-colors duration-tap-feedback">
+        <span class="material-symbols-outlined text-[20px] text-light-primary">search</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">Search recipes, ingredients, cuisines...</span>
+        <span class="material-symbols-outlined text-[18px] text-light-secondary">auto_awesome</span>
+      </a>
+    </header>
+
+    <!-- Main Discovery Feed -->
+    <main class="flex-1 flex flex-col gap-2xl px-xl py-xl">
+      <!-- Food Categories (All 15 Requested Categories) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Food Categories</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">15 cuisines</span>
+        </div>
+
+        <!-- Featured Visual Category Strip -->
+        <div class="flex gap-md overflow-x-auto pb-xs -mx-xl px-xl">
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBJ0YQ1dX_TFE96VK3hD5Ev1NKC4h67y-a3Gia-2qbrhh9WctHHEsNiMcn1ihxk7_U-1R7o_RJqxGhMxEKt3Fi20kLmQiQFuWsCCGAca674FzOQNGDM9WIQA4KRVrDg8yI5_8yQOOwZNWIyH1ii_faI4A5LNZzU6AfdXWNmu075e7Sv4_vf_TjCB0Kyw_3xOJdxhlisNfn_G0-Jv7giBnVSVmQtlMPKvXAU5swktXRGojdRwo" alt="Burgers" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="6dd0ed28cc212a35===../../images/cat_burgers.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Burgers</span>
+          </a>
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSQglfYaOY9gr46YxBUxUOw8oNmKklRRbooB8jLWMKuaBwhc8XqeWHP4Coj2_aviVBqupEtFSfn-WWDTJD5EAohnpimFadiT43leRh7Lcr8wM0JULn8EJJa2Y3nXmYrkfUGrzhJPCQDM-nbqsw4zz0TS2ZrXXk3QxzEqoeLP5r6h12vPPSoCRXoX-UOYz9GwUkpomiBNatPpw60V9OH2dNYUIzJyUGeeGAzhaVh30siOoU" alt="Pizza" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="16f700f970cdd4aa===../../images/cat_pizza.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Pizza</span>
+          </a>
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkN_mD6UhbGgk1MUuG9cg2tTWOfmrN3vazFs81ymMaUfqzthBqww7h3JmxeW8YjwrR3N5SX1xBocD_dV_4-OCBIQav8Sgl2GXxRS2SmxzOfsxIPjurdnxjD2kuQ1mOH4ZBQbwlDp0GQ_ugI-l6vWXe7SRy-Jeu-3kqHfVrv2YxnLYyplE0Jfewzb9q0vzinIuXW3x9M3wzfE0VPzKbMB6z4Y5QyhBYKzQYIu0oPEsKIYyuUpw" alt="Rice &amp; Biryani" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="94bf2e48a37e1215===../../images/cat_biryani.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Rice &amp; Biryani</span>
+          </a>
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtfdzILPs37k_5nSRYfqOOYwoQ5pPtWT7rQ8lOS0FLMsvf6II1yxYo-XYK3usJnGKbYWZMUOTxhhV6P_YctJ6F847UKMM4yOoWymnnai7fZZHw5DnWFDLdg9FL3tVqpSAxtNCXehW-b7qNmA37SssvVrUCnfQvS8gQ__MDI2EGjLxRu9Ccc_mSSSl0Cq7-LsfceChgNHyXHVzuoU6B3DMG_xG4FS-ieyxhcFZjZkpn8OvU" alt="Momos &amp; Dumplings" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="77ed9d47ffc679c6===../../images/cat_momos.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Momos &amp; Dumplings</span>
+          </a>
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT7XNUkq8xoRj3WvsftJaqk06O0bfN355uTit6M65iTv0T5kqfUzD6x8u65DDgtW3YMS798edvGSruwQce5HNzRVgrD4bE614LiP0xfhawU6len8XTtVB8NmB8BIGdwIIdhY85g6g7MnRZ3RWE6qTVzMSJaqSLtNy5bYulEDcOl7bdxdSLAjh9Mza--t2fQi_We5otu6nlogLEMnqGhcB2lLm6UFY2e5C867za5yS4dAqe" alt="Pasta &amp; Noodles" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="f5fff00909dd7358===../../images/cat_pasta.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Pasta &amp; Noodles</span>
+          </a>
+          <a href="../search-results/SearchResults.html" class="shrink-0 w-24 flex flex-col items-center gap-xs group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxcPRXYi7ym_ixk1s8bG5BlSCqXGeJDvqwCDQtPAyXXH7US6ZZU4jdgEAh87rwHnlS69kIlu2JPNA_Edtm7chUS9rn6YvtR90rVDX1N62CdBcElgXCpb66op5DhUaBWVxbKHsx68cS0RTWNBKOECtZGQhtAKaWVs0bVrY4ha6dtJGcPmXHyTSIVXz9jvmM_O1QBmFpptRNrN6K1AvAmAK7ihGPHU89RvWo77cUco-SThUAXgLt" alt="Desserts" class="w-20 h-20 rounded-xl object-cover shadow-sm group-hover:scale-[1.03] transition-transform duration-tap-feedback" data-stitch-original-src="004da5fca139ea6b===../../images/cat_desserts.jpg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface text-center">Desserts</span>
+          </a>
+        </div>
+
+        <!-- Remaining Categories Pill Strip -->
+        <div class="flex flex-wrap gap-sm">
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Sandwiches</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Chinese</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Indian Cuisine</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Bangladeshi Cuisine</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Mexican</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Breakfast</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Soups</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Salads</a>
+          <a href="../search-results/SearchResults.html" class="px-md py-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md border border-light-outline-variant/50">Snacks</a>
+        </div>
+      </section>
+
+      <!-- Popular Recipes -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Popular Recipes</h2>
+          <a href="../search-results/SearchResults.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">See all</a>
+        </div>
+        <div class="flex gap-lg overflow-x-auto pb-xs -mx-xl px-xl">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../recipe-details/RecipeDetails.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-64 rounded-xl bg-light-surface-container-lowest overflow-hidden shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0FLorhr5XfxuZ-7FqEdcqYst-uJ_bp-19xXUBCeLaubDOuuAAxT8o5_dCnVW-VC4z0695I7CXo4vg6yDe418nNZgjVhCDv7cktoBpfgv-lshkTHWfeocOEzLL_w3rndwIr7yir4g-v06btia_hEyFH7shgx-82vUZZGXxMwB9z-o6pmvtzExmZbu-KSmMJ5Vg58mTFGtfJ9B-c1rQZFMfo-dCoLmMOY3fCiLIq0sT0zHvj85302vjv2z1gDSa1A" alt="Velvety Butter Chicken" class="w-full h-40 object-cover" data-stitch-original-src="0f89c2eb9bfb1438===../../images/recipe_butter_chicken.jpg">
+            <div class="p-lg flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Indian Cuisine</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">35 min</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Velvety Butter Chicken</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medium · 4 servings</p>
+            </div>
+          </a>
+
+          <a href="../recipe-details/RecipeDetails.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="shrink-0 w-64 rounded-xl bg-light-surface-container-lowest overflow-hidden shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA73b04OQtm9L3VB4-KzIFfBm660TmFHalnREPCVZbFWJkvxbPPwHhWNtGDvKOXVUJeQlQdjrWs8lNhF83pSnyHXmRsq1k5G5ovpAahIiXdzgo8dgk5-d7knMC5ns66_bKwo5NGhwXRumPG5NC3IytENtAelwOP4L_vFx8D-zCtby1Zfnogdo6_l0fqXfrypoXqng_kN17yLNOMuJwrdcYnsFUZJnNgYKm27tV9goXdmLUJnVwOGaANVbgpAlAM_w" alt="Dhakai Kacchi Biryani" class="w-full h-40 object-cover" data-stitch-original-src="9011d6a8546efe93===../../images/recipe_kacchi_biryani.jpg">
+            <div class="p-lg flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Bangladeshi</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">90 min</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dhakai Kacchi Biryani</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chef Level · 6 servings</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Trending Recipes -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Trending Recipes</h2>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-soft text-light-secondary font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]">trending_up</span>
+            <span data-design-text-token="label-md">This week</span>
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <a href="../recipe-details/RecipeDetails.html" class="rounded-xl bg-light-surface-container-lowest overflow-hidden shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3r9bdOJzUV6HwhD9sOqK96PQVXAEKmfSAvw2Pql2ycz-DB-jRdkWxZhtA5QB-yIlF3jz-TUoXsvRIA_muKACrunpCuMYWjnQT77Hcy5smFu_CfMPfOoJpRIIhZfAr7TuED5q-psa7i2CDvAwxUV33JYJtxYk2z6hOUn9bZIDc1yrbvrFwTL632SvGvvnOgQvVK8Y0QiSe8qLqE0Nu_y4gkEdAK98ztSX_gbea3CepxFOaYFgj" alt="Miso Tonkotsu Ramen" class="w-full h-28 object-cover" data-stitch-original-src="17a129b12eceea3f===../../images/recipe_ramen.jpg">
+            <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Miso Tonkotsu Ramen</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">40 min · Medium</p>
+            </div>
+          </a>
+          <a href="../recipe-details/RecipeDetails.html" class="rounded-xl bg-light-surface-container-lowest overflow-hidden shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDp3n4buvG_frAhlniOEOAM1podRJdB-wfXYr94fMiC_pJ5GP1pWYhNPwWU_1Gqldv3GAZVhif6gUV_BYarJm2JDjn2j7jcDKEP-dp8ZWUP8ShFXJTPhCxGQz0w7Kwy0ltAeZPJzsJAHX5eN3PvXvqOVwiPCPJV2N8NhkORkLqkHFGyA1SM5jOAvsv574-y0gYSLgak_OmqCojcG7hqfd7POvgJHoJ0qZ02LI5IgGv8sw1i9R-v" alt="Chipotle Street Tacos" class="w-full h-28 object-cover" data-stitch-original-src="a8d30b40b8c815c5===../../images/recipe_tacos.jpg">
+            <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Chipotle Street Tacos</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">25 min · Easy</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick & Easy Meals -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Quick &amp; Easy Meals</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Under 20 min</span>
+        </div>
+        <a href="../recipe-details/RecipeDetails.html" class="rounded-xl bg-light-surface-container-lowest p-md shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGIfqdecGO30UEosPHLPFe6eHJ_QHihPa0msn07usM9FQN7w0RHdSW-nZgCRD_-ttAxZc1L1qw3NnZJrpxL-f8e4FcUx3DOo7mbOG-f5-LO2Ugs2QRR3WGGwLVQFI34MYfWUS1Audoe8bIHwzH89sMHKFf-uCf3PCa5MSG4NSZaD4rVwmojHD5NViIoJlNe3gTZV6Z-M3aOOQY8sId7fR15rLLKTsPL_CWKz6j-FZ-1Eewx8bQ2QPgDQ5M0wU" alt="Poached Egg Avocado Toast" class="w-24 h-24 rounded-lg object-cover shrink-0" data-stitch-original-src="baa67ddaf740b97f===../../images/recipe_avocado_toast.jpg">
+          <div class="flex flex-col gap-xs flex-1">
+            <span class="self-start px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Breakfast</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Poached Egg Avocado Toast</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 min · Easy</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Recommended for You -->
+      <section class="flex flex-col gap-md pb-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recommended for You</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">AI Pick</span>
+        </div>
+        <a href="../recipe-details/RecipeDetails.html" class="rounded-xl bg-light-surface-container-lowest overflow-hidden shadow-[0_4px_20px_-2px_rgba(27,28,26,0.06)] flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf0xAghFpsKH-JeBzvSLrLm7MIx2PUfw7qOkNGZx5FScSPPBvovybnA2hbPiMMxtAclV8RL5_5sWD84eAvO6XhS-9EUbI6aI0gO3nZAQmuc-codPEu5g3gma-Mg_0U1Td66xJA51fJ0KqXlW4-k_ynS9MSDZ97j8IzX3yNcB9h2I6rOEO4-NXKkDZOuNSandjmv409VukgjBel5kAk4a6G6GbIyhwMaxw77l2WVH1ZCZJuJl8dLQ" alt="Herb-Crusted Pan Salmon" class="w-full h-44 object-cover" data-stitch-original-src="aed7bc68e25f5215===../../images/recipe_salmon.jpg">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Herb-Crusted Pan Salmon</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">22 min · Easy · High Protein</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Persistent 3-Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-xl py-sm flex items-center justify-around">
+      <a href="../home-discovery/HomeDiscovery.html" aria-current="page" class="flex flex-col items-center gap-xs px-lg py-xs rounded-full text-light-primary">
+        <span class="px-lg py-xs rounded-full bg-light-primary-container/70 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../saved-recipes/SavedRecipes.html" class="flex flex-col items-center gap-xs px-lg py-xs rounded-full text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-lg py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">favorite</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Saved</span>
+      </a>
+      <a href="../account-profile/AccountProfile.html" class="flex flex-col items-center gap-xs px-lg py-xs rounded-full text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-lg py-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
